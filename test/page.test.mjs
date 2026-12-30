@@ -42,6 +42,11 @@ test("changing a status changes the page, and text is escaped", () => {
   const html = render(d, css);
   assert.match(html, /4 of 4 done/);
   assert.match(html, /<strong>100%<\/strong>/);
-  assert.equal(html.match(/<i class="c-/g).length, 51);
+  assert.equal(html.match(/<i class="c-/g).length, 46);
   assert.ok(!html.includes("<script>x"));
+});
+test("hidden modules and the app names stay off the page", () => {
+  const html = render(load(), css);
+  assert.doesNotMatch(html, /SFAI|Supervisor app|distributor portal|reports?\b|Redshift/i);
+  assert.match(html, /0 of 46/);
 });

@@ -22,3 +22,7 @@ The dates on this page follow the three-week plan (4 to 22 January 2027). The Fl
 Every task counts the same. The percentage for each stage is set under `stages` in `data/project.json`.
 
 `dist/index.html` is a single file, so it can also be uploaded to Flux Pages.
+
+## Hide a module
+
+Set `"hidden": true` on a module in `data/project.json` to keep it off the page and out of the percentage. Reports is hidden; its five tasks are still in Flux.

@@ -6,7 +6,8 @@ const short = (iso) => fmt(iso, { day: "numeric", month: "short" });
 const each = (list, fn) => list.map(fn).join("");
 const NAV = [["overview", "Overview"], ["how", "How it works"], ["day", "A rep's day"], ["plan", "Plan and demos"], ["progress", "Progress"], ["confirm", "To confirm"]];
 
-export function render(d, css) {
+export function render(data, css) {
+  const d = { ...data, areas: data.areas.filter((a) => !a.hidden) };
   const all = d.areas.flatMap((a) => a.tasks);
   const total = progressOf(all, d.stages);
   const planDays = workingDays(d.start, d.target, d.holidays);
@@ -40,19 +41,19 @@ export function render(d, css) {
 <div class="foot"><button id="theme" type="button">Light theme</button><p>Updated ${esc(updated)}</p></div></aside>
 <main>
 <section id="overview" class="hero"><div><h1>Niine's reps keep their app. The platform behind it <em>changes</em>.</h1>
-<p class="lead">In three weeks, everything the SFAI app, Supervisor app and distributor portal do on ChannelKart moves to SalesHub. The test at every demo is the same: the numbers must match ChannelKart.</p></div>
+<p class="lead">In three weeks, Niine's daily sales work moves from ChannelKart to SalesHub. The test at every demo is the same: the numbers must match ChannelKart.</p></div>
 <div class="ring" style="--p:${total.pct}" role="img" aria-label="${total.pct}% complete"><div><b>${total.pct}%</b><span>complete</span></div></div>
 <dl><div><dt>Tasks done</dt><dd>${total.counts.done} of ${total.total}</dd></div><div><dt>Next demo</dt><dd>${short(next.end)}</dd></div><div><dt id="dayname">Starts</dt><dd id="dayvalue">${short(d.start)}</dd></div><div><dt>Build done by</dt><dd>${short(d.target)}</dd></div><div><dt>Owner</dt><dd>${esc(d.owner)}</dd></div><div><dt>Team</dt><dd>${esc(d.team)}</dd></div></dl></section>
 
 <section id="how"><h2>The apps don't change. A proxy redirects them.</h2><p class="sub">Today the apps call ChannelKart. The proxy takes those same calls, sends them to SalesHub, and returns answers in the shape the apps already expect.</p>
-<div class="flow"><div class="stack"><div class="node"><b>SFAI app</b><small>Sales reps</small></div><div class="node"><b>Supervisor app</b><small>Approvals and KPIs</small></div></div><span class="arrow"></span>
+<div class="flow"><div class="stack"><div class="node"><b>Sales reps</b><small>Visits and orders</small></div><div class="node"><b>Supervisors</b><small>Approvals and KPIs</small></div></div><span class="arrow"></span>
 <div class="node dashed"><b>Proxy</b><small>Translates each call</small></div><span class="arrow"></span>
-<div class="node solid"><b>SalesHub</b><small>With the DMS and admin portals</small></div><span class="arrow"></span>
-<div class="stack"><div class="node"><b>Niine's ERP</b><small>Primary orders, invoices, GRN</small></div><div class="node"><b>S3 and Redshift</b><small>Scheduled reports</small></div></div></div>
+<div class="node solid"><b>SalesHub</b><small>Masters, orders, billing and stock</small></div><span class="arrow"></span>
+<div class="node"><b>Niine's ERP</b><small>Primary orders, invoices, GRN</small></div></div>
 <div class="price"><div><h3>One MRP row becomes five price lists</h3><p>Niine uploads one MRP row per product. SalesHub has to work out every channel's price for each region, and match ChannelKart to the paisa.</p></div>
 <div class="fan"><span class="mrp">1 MRP row</span><ul>${each(d.priceLists, (x) => `<li>${esc(x)}</li>`)}</ul></div></div></section>
 
-<section id="day"><h2>A rep's day, moved step by step</h2><p class="sub">What a Niine sales rep does in the SFAI app, and the sprint that brings each step to SalesHub.</p>
+<section id="day"><h2>A rep's day, moved step by step</h2><p class="sub">What a Niine sales rep does each day, and the sprint that brings each step to SalesHub.</p>
 <ol class="day">${each(d.repDay, (r) => `<li><b>${esc(r.step)}</b><span>${esc(r.text)}</span><small>Sprint ${r.sprint}</small></li>`)}</ol></section>
 
 <section id="plan"><h2>${planDays.length} working days, four demos</h2><p class="sub">Each sprint ends by showing Niine that these things work.</p>

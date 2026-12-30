@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T18:30:00+05:30",
+  "updated": "2026-12-30T16:57:00+05:30",
   "owner": "Surbhi",
   "team": "TBD",
   "start": "2027-01-04",
@@ -326,6 +326,7 @@
     },
     {
       "name": "Reports",
+      "hidden": true,
       "note": "16 standard reports, custom reports, delivery",
       "sprint": 4,
       "tasks": [
@@ -478,7 +479,7 @@
         },
         {
           "key": "NSM-162",
-          "title": "Demo 4 to Niine: reports, integrations and cut-over",
+          "title": "Demo 4 to Niine: integrations and cut-over",
           "sprint": 4,
           "owner": "TBD",
           "status": "todo"
@@ -550,11 +551,10 @@
     },
     {
       "id": 4,
-      "name": "Reports, integrations and cut-over",
+      "name": "Integrations and cut-over",
       "start": "2027-01-18",
       "end": "2027-01-22",
       "proves": [
-        "16 standard reports: same names, columns and schedule",
         "Primary orders reach the ERP; invoices and GRN come back",
         "Migrated history has the same row counts",
         "Parallel run and cut-over checklist agreed"
