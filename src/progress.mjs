@@ -18,16 +18,3 @@ export function workingDays(from, to, holidays = []) {
   }
   return out;
 }
-
-// The date ranges an area is worked on. Sprints that follow each other become one range.
-export function sprintRuns(tasks, sprints) {
-  const runs = [];
-  let prev = -2;
-  sprints.forEach((s, i) => {
-    if (!tasks.some((t) => t.sprint === s.id)) return;
-    if (i === prev + 1) runs.at(-1).end = s.end;
-    else runs.push({ start: s.start, end: s.end });
-    prev = i;
-  });
-  return runs;
-}

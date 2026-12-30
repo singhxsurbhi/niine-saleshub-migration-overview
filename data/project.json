@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T16:45:00+05:30",
+  "updated": "2026-12-30T17:15:00+05:30",
   "owner": "Surbhi",
   "team": "TBD",
   "start": "2027-01-04",
@@ -33,7 +33,6 @@
     {
       "name": "App login and connections",
       "note": "Proxy between the apps and SalesHub",
-      "icon": "phone",
       "tasks": [
         {
           "key": "NSM-7",
@@ -61,7 +60,6 @@
     {
       "name": "Masters and prices",
       "note": "Price master, price history and products",
-      "icon": "database",
       "tasks": [
         {
           "key": "NSM-58",
@@ -96,7 +94,6 @@
     {
       "name": "Orders and invoicing",
       "note": "Order split, numbering, voids and tax",
-      "icon": "tag",
       "tasks": [
         {
           "key": "NSM-22",
@@ -138,7 +135,6 @@
     {
       "name": "Schemes and claims",
       "note": "Schemes, QPS and returns",
-      "icon": "ticket",
       "tasks": [
         {
           "key": "NSM-64",
@@ -180,7 +176,6 @@
     {
       "name": "Supervisor app and approvals",
       "note": "PJP, outlet changes and KPI tiles",
-      "icon": "check",
       "tasks": [
         {
           "key": "NSM-43",
@@ -222,7 +217,6 @@
     {
       "name": "ERP connections",
       "note": "Primary orders, invoices and masters",
-      "icon": "truck",
       "tasks": [
         {
           "key": "NSM-36",
@@ -257,7 +251,6 @@
     {
       "name": "Reports and KPIs",
       "note": "Standard and custom reports",
-      "icon": "chart",
       "tasks": [
         {
           "key": "NSM-71",
@@ -306,7 +299,6 @@
     {
       "name": "Data history and cut-over",
       "note": "Past records and the switch to SalesHub",
-      "icon": "clock",
       "tasks": [
         {
           "key": "NSM-77",
@@ -341,7 +333,6 @@
     {
       "name": "Testing and demos",
       "note": "Configure, validate and show each sprint",
-      "icon": "flag",
       "tasks": [
         {
           "key": "NSM-94",
@@ -433,31 +424,95 @@
       "id": 1,
       "name": "Login, masters and prices into SalesHub",
       "start": "2027-01-04",
-      "end": "2027-01-06"
+      "end": "2027-01-06",
+      "proves": [
+        "Masters load cleanly and match ChannelKart",
+        "Five price lists come out of one MRP row",
+        "A rep works a full beat on SalesHub"
+      ]
     },
     {
       "id": 2,
       "name": "Orders and invoices on SalesHub",
       "start": "2027-01-07",
-      "end": "2027-01-11"
+      "end": "2027-01-11",
+      "proves": [
+        "Retailer, SubD and distributor prices match",
+        "Orders split by supplier as before",
+        "Invoice tax, numbers and voids are right"
+      ]
     },
     {
       "id": 3,
       "name": "Schemes, claims and approvals",
       "start": "2027-01-12",
-      "end": "2027-01-15"
+      "end": "2027-01-15",
+      "proves": [
+        "A month of real orders replays to the paisa",
+        "QPS, coupons and claims match",
+        "PJP approvals and auto-reject after 3 days work",
+        "All five KPI tiles match"
+      ]
     },
     {
       "id": 4,
       "name": "Reports, ERP and data history",
       "start": "2027-01-18",
-      "end": "2027-01-22"
+      "end": "2027-01-22",
+      "proves": [
+        "16 standard reports: same names, columns and schedule",
+        "Primary orders reach the ERP; invoices and GRN come back",
+        "Migrated history has the same row counts",
+        "Parallel run and cut-over checklist agreed"
+      ]
     }
   ],
   "after": {
     "name": "Side-by-side run",
-    "note": "Cut-over date TBD",
-    "start": "2027-01-25",
-    "end": "2027-01-29"
-  }
+    "note": "ChannelKart and SalesHub run together until cut-over. Cut-over date: TBD."
+  },
+  "priceLists": [
+    "Rural retailer",
+    "Urban retailer",
+    "Sub-distributor",
+    "Super stockist",
+    "Distributor"
+  ],
+  "repDay": [
+    {
+      "step": "Log in",
+      "text": "OTP to the rep's registered mobile number",
+      "sprint": 1
+    },
+    {
+      "step": "Start the day",
+      "text": "Mark attendance, then open the urban or rural home screen",
+      "sprint": 1
+    },
+    {
+      "step": "Visit outlets",
+      "text": "Open the beat and store in inside the geofence",
+      "sprint": 1
+    },
+    {
+      "step": "Record the visit",
+      "text": "Must-do tasks, competition, assets and stock",
+      "sprint": 1
+    },
+    {
+      "step": "Take orders",
+      "text": "Focus products, the right channel price, split by supplier",
+      "sprint": 2
+    },
+    {
+      "step": "Apply schemes",
+      "text": "QPS schemes and coupons on the order",
+      "sprint": 3
+    },
+    {
+      "step": "Close the day",
+      "text": "Day summary; visits left open close at 23:00",
+      "sprint": 1
+    }
+  ]
 }

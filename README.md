@@ -13,9 +13,9 @@ The page does not read Flux by itself. The tasks were copied from Flux project N
 
 ## Change the timeline
 
-Sprint dates are under `sprints`, and each task's `sprint` number decides where its area appears on the timeline. The tests check that the sprints fill the whole plan.
+Sprint dates are under `sprints`, and each task's `sprint` number decides which sprint counts it. The tests check that the sprints fill the whole plan.
 
-The dates on this page follow the three-week plan (4 to 22 January 2027). They were set here, not copied from Flux.
+The dates on this page follow the three-week plan (4 to 22 January 2027). The Flux tasks have the same dates.
 
 ## How progress is calculated
 

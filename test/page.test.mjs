@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { progressOf, sprintRuns, workingDays } from "../src/progress.mjs";
+import { progressOf, workingDays } from "../src/progress.mjs";
 import { render } from "../src/render.mjs";
 
 const load = () => JSON.parse(readFileSync(new URL("../data/project.json", import.meta.url), "utf8"));
@@ -25,7 +25,6 @@ test("the plan is 15 working days, and the sprints fill it with no gap or overla
   const plan = workingDays(d.start, d.target, d.holidays);
   assert.equal(plan.length, 15);
   assert.deepEqual(d.sprints.flatMap((s) => workingDays(s.start, s.end, d.holidays)), plan);
-  assert.ok(d.after.start > d.target);
 });
 test("task keys are unique, and every task is in a sprint", () => {
   const d = load();
@@ -34,12 +33,6 @@ test("task keys are unique, and every task is in a sprint", () => {
   assert.equal(new Set(tasks.map((t) => t.key)).size, 44);
   for (const t of tasks) assert.ok(d.sprints.some((s) => s.id === t.sprint), t.key);
 });
-test("bars join sprints that follow each other and leave gaps for the others", () => {
-  const { sprints } = load();
-  const runs = (...ids) => sprintRuns(ids.map((sprint) => ({ sprint })), sprints);
-  assert.deepEqual(runs(1, 2), [{ start: "2027-01-04", end: "2027-01-11" }]);
-  assert.deepEqual(runs(4, 1), [{ start: "2027-01-04", end: "2027-01-06" }, { start: "2027-01-18", end: "2027-01-22" }]);
-});
 test("changing a status changes the page, and text is escaped", () => {
   const d = load();
   d.areas[0].tasks.forEach((t) => (t.status = "done"));
@@ -47,5 +40,6 @@ test("changing a status changes the page, and text is escaped", () => {
   const html = render(d, css);
   assert.match(html, /3 of 3 done/);
   assert.match(html, /<strong>100%<\/strong>/);
+  assert.equal(html.match(/<i class="c-/g).length, 44);
   assert.ok(!html.includes("<script>x"));
 });
