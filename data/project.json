@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T17:15:00+05:30",
+  "updated": "2026-12-30T18:30:00+05:30",
   "owner": "Surbhi",
   "team": "TBD",
   "start": "2027-01-04",
@@ -31,364 +31,457 @@
   },
   "areas": [
     {
-      "name": "App login and connections",
-      "note": "Proxy between the apps and SalesHub",
+      "name": "Master data (MDM)",
+      "note": "Admin portal cards: outlets, distributors, products, prices, staff",
+      "sprint": 1,
       "tasks": [
         {
-          "key": "NSM-7",
-          "title": "OTP login and password reset through the proxy",
-          "status": "todo",
+          "key": "NSM-110",
+          "title": "Price master: five price lists from one MRP row",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 1
+          "status": "todo"
         },
         {
-          "key": "NSM-9",
-          "title": "Set up the API proxy and route map: send the Flutter app's ChannelKart calls to SalesHub",
-          "status": "todo",
+          "key": "NSM-111",
+          "title": "Move price history with from-dates",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 1
+          "status": "todo"
         },
         {
-          "key": "NSM-84",
-          "title": "Named queries used by the app (21 /v1/query calls)",
-          "status": "todo",
+          "key": "NSM-113",
+          "title": "Upload focus and must-sell products by zone and region",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
+        },
+        {
+          "key": "NSM-149",
+          "title": "Set up and check: all master card uploads",
+          "sprint": 1,
+          "owner": "TBD",
+          "status": "todo"
         }
       ]
     },
     {
-      "name": "Masters and prices",
-      "note": "Price master, price history and products",
+      "name": "Login & access",
+      "note": "OTP login, forgot password, first sync, profile",
+      "sprint": 1,
       "tasks": [
         {
-          "key": "NSM-58",
-          "title": "Price Master (pricing waterfall)",
-          "status": "todo",
+          "key": "NSM-107",
+          "title": "Set up the proxy and route map from the apps to SalesHub",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 1
+          "status": "todo"
         },
         {
-          "key": "NSM-85",
-          "title": "Price rows with fromDate history",
-          "status": "todo",
+          "key": "NSM-108",
+          "title": "OTP login and password reset for reps",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 1
+          "status": "todo"
         },
         {
-          "key": "NSM-23",
-          "title": "Retailer, SubD and DB price calculation",
-          "status": "todo",
+          "key": "NSM-148",
+          "title": "Set up and check: Niine tenant, roles, logins and first sync",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 2
-        },
-        {
-          "key": "NSM-61",
-          "title": "Secondary Product",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 2
+          "status": "todo"
         }
       ]
     },
     {
-      "name": "Orders and invoicing",
-      "note": "Order split, numbering, voids and tax",
+      "name": "Home & day management",
+      "note": "Home dashboard, attendance, day start and day end",
+      "sprint": 1,
       "tasks": [
         {
-          "key": "NSM-22",
-          "title": "Order split by login + supplier and effective-date pricing",
-          "status": "todo",
+          "key": "NSM-150",
+          "title": "Set up and check: home screen, attendance, day start and day end",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 2
-        },
-        {
-          "key": "NSM-18",
-          "title": "Focus products and secondary product list on the order screen",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 2
-        },
-        {
-          "key": "NSM-33",
-          "title": "Invoice and return number pattern",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 2
-        },
-        {
-          "key": "NSM-35",
-          "title": "Invoice void with full reversal",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 2
-        },
-        {
-          "key": "NSM-80",
-          "title": "Bulk tax recalculation job",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 3
+          "status": "todo"
         }
       ]
     },
     {
-      "name": "Schemes and claims",
-      "note": "Schemes, QPS and returns",
+      "name": "Beat & outlet",
+      "note": "Beat list, outlets, new outlet, geo check-in",
+      "sprint": 1,
       "tasks": [
         {
-          "key": "NSM-64",
-          "title": "Niine schemes on the chosen engine (topup, secondary)",
-          "status": "todo",
+          "key": "NSM-128",
+          "title": "Quarterly outlet class and FSU / standee flag jobs",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 3
+          "status": "todo"
         },
         {
-          "key": "NSM-65",
-          "title": "Scheme on order and on invoice (tax-exclusive discount)",
-          "status": "todo",
+          "key": "NSM-151",
+          "title": "Set up and check: beats, geo check-in and visit tasks",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 3
-        },
-        {
-          "key": "NSM-66",
-          "title": "Scheme upload sheet on the SalesHub promotion workbook",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 3
-        },
-        {
-          "key": "NSM-67",
-          "title": "QPS schemes and QPS revert on returns",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 3
-        },
-        {
-          "key": "NSM-69",
-          "title": "Claims: approval, QPS claims and return netting",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 3
+          "status": "todo"
         }
       ]
     },
     {
-      "name": "Supervisor app and approvals",
-      "note": "PJP, outlet changes and KPI tiles",
+      "name": "Order capture",
+      "note": "Catalogue, cart, order review, order history",
+      "sprint": 2,
       "tasks": [
         {
-          "key": "NSM-43",
-          "title": "PJP approval by supervisor with notifications",
-          "status": "todo",
+          "key": "NSM-112",
+          "title": "Retailer, sub-distributor and distributor prices on orders",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 3
+          "status": "todo"
         },
         {
-          "key": "NSM-44",
-          "title": "PJP auto-reject and escalation past inactive managers",
-          "status": "todo",
+          "key": "NSM-114",
+          "title": "Split orders by rep and supplier, priced on the order date",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 3
+          "status": "todo"
         },
         {
-          "key": "NSM-46",
-          "title": "Existing outlet change approval",
-          "status": "todo",
+          "key": "NSM-115",
+          "title": "Show focus and secondary products on the order screen",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 3
+          "status": "todo"
         },
         {
-          "key": "NSM-51",
-          "title": "KPI tiles: SubD sales, secondary sales, productive call, focus distribution, secondary outlet",
-          "status": "todo",
+          "key": "NSM-152",
+          "title": "Set up and check: cart, one-click, tele and no-order flows",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 3
-        },
-        {
-          "key": "NSM-81",
-          "title": "Outlet class logic and FSU / standee flag jobs",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 3
+          "status": "todo"
         }
       ]
     },
     {
-      "name": "ERP connections",
-      "note": "Primary orders, invoices and masters",
+      "name": "Distributor order & billing (DMS)",
+      "note": "Manage orders, invoices, returns and credit notes",
+      "sprint": 2,
       "tasks": [
         {
-          "key": "NSM-36",
-          "title": "Invoice, delivery and order read APIs for app and ERP",
-          "status": "todo",
+          "key": "NSM-116",
+          "title": "Niine's invoice and return number format",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-75",
-          "title": "Primary invoice and GRN from ERP, with repush",
-          "status": "todo",
+          "key": "NSM-117",
+          "title": "Void an invoice and reverse everything it touched",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-76",
-          "title": "MDM master data feed",
-          "status": "todo",
+          "key": "NSM-118",
+          "title": "Recalculate tax in bulk for a date range",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-78",
-          "title": "Primary order push to ERP",
-          "status": "todo",
+          "key": "NSM-153",
+          "title": "Set up and check: order to GST invoice, returns and collections",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         }
       ]
     },
     {
-      "name": "Reports and KPIs",
-      "note": "Standard and custom reports",
+      "name": "Stock & delivery (DMS)",
+      "note": "Inventory, closing stock, vehicles and delivery",
+      "sprint": 2,
       "tasks": [
         {
-          "key": "NSM-71",
-          "title": "16 slake reports (order, SFA order, invoice, net invoice, closing stock, SKU fulfilment, visit, 9 masters)",
-          "status": "todo",
+          "key": "NSM-154",
+          "title": "Set up and check: stock, GRN, loadout and van delivery",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "name": "Schemes, coupons & claims",
+      "note": "Scheme setup, coupon setup, claims",
+      "sprint": 3,
+      "tasks": [
+        {
+          "key": "NSM-119",
+          "title": "Run Niine's schemes on the SalesHub promotion engine",
+          "sprint": 3,
+          "owner": "TBD",
+          "status": "todo"
         },
         {
-          "key": "NSM-72",
-          "title": "Custom reports: productivity, category target vs achievement, category & brand ECO, new outlet summary",
-          "status": "todo",
+          "key": "NSM-120",
+          "title": "Scheme discounts on orders and invoices, before tax",
+          "sprint": 3,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-73",
-          "title": "Compliance, recall / ordered compliance, inventory and feature usage reports",
-          "status": "todo",
+          "key": "NSM-121",
+          "title": "Upload schemes with Niine's existing sheet",
+          "sprint": 3,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-74",
-          "title": "PJP deviation, attendance summary and promo summary reports",
-          "status": "todo",
+          "key": "NSM-122",
+          "title": "QPS schemes, reverted when goods are returned",
+          "sprint": 3,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-79",
-          "title": "Reports to Niine's S3 and Redshift",
-          "status": "todo",
+          "key": "NSM-123",
+          "title": "Claims: approval, QPS claims and returns netted off",
+          "sprint": 3,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-83",
-          "title": "KPI aggregation jobs and daily report upload-check mail",
-          "status": "todo",
+          "key": "NSM-155",
+          "title": "Set up and check: coupons, and a month of orders replayed",
+          "sprint": 3,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "name": "Supervisor & SalesLens",
+      "note": "Team view, approvals, rep tracking",
+      "sprint": 3,
+      "tasks": [
+        {
+          "key": "NSM-124",
+          "title": "PJP approval by supervisors, with push notifications",
+          "sprint": 3,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-125",
+          "title": "Reject old PJPs automatically and skip inactive managers",
+          "sprint": 3,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-126",
+          "title": "Approve changes to existing outlets",
+          "sprint": 3,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-156",
+          "title": "Set up and check: PJP planning, half-day approval and SalesLens users",
+          "sprint": 3,
+          "owner": "TBD",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "name": "KPIs & targets",
+      "note": "KPI and target tiles, MTD dashboard, team KPIs",
+      "sprint": 3,
+      "tasks": [
+        {
+          "key": "NSM-127",
+          "title": "Five KPI tiles with the same numbers as ChannelKart",
+          "sprint": 3,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-138",
+          "title": "Move the 4 KPI aggregation jobs to SalesHub",
+          "sprint": 3,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-157",
+          "title": "Set up and check: target uploads and brand-level achievement",
+          "sprint": 3,
+          "owner": "TBD",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "note": "16 standard reports, custom reports, delivery",
+      "sprint": 4,
+      "tasks": [
+        {
+          "key": "NSM-133",
+          "title": "Rebuild Niine's 16 standard (slake) reports",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-134",
+          "title": "Custom reports: productivity, targets, category and brand ECO, new outlets",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-135",
+          "title": "Compliance, recall, inventory and feature usage reports",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-136",
+          "title": "PJP deviation, attendance and promo summary reports",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-137",
+          "title": "Deliver reports to Niine's S3 and Redshift, with a daily check mail",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "note": "ERP in and out, app queries, e-invoice provider",
+      "sprint": 4,
+      "tasks": [
+        {
+          "key": "NSM-109",
+          "title": "Serve the app's 21 named queries from SalesHub",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-129",
+          "title": "Invoice, delivery and order reads for the app and ERP",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-130",
+          "title": "Send primary orders to Niine's ERP",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-131",
+          "title": "Receive primary invoices and GRNs from the ERP, with repush",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-132",
+          "title": "Connect Niine's master data feed",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
+        },
+        {
+          "key": "NSM-158",
+          "title": "Replace Niine credentials stored in code repositories",
+          "sprint": 4,
+          "owner": "TBD",
+          "status": "todo"
         }
       ]
     },
     {
       "name": "Data history and cut-over",
-      "note": "Past records and the switch to SalesHub",
+      "note": "Past records, parallel run and the switch",
+      "sprint": 4,
       "tasks": [
         {
-          "key": "NSM-77",
-          "title": "Historical order import",
-          "status": "todo",
+          "key": "NSM-139",
+          "title": "Import historical orders",
+          "sprint": 4,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-86",
-          "title": "Orders, invoices, returns, GRN, collections and claims history",
-          "status": "todo",
+          "key": "NSM-140",
+          "title": "Move order, invoice, return, GRN, collection and claim history",
+          "sprint": 4,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-87",
-          "title": "Stock snapshot, schemes in flight and invoice sequences",
-          "status": "todo",
+          "key": "NSM-141",
+          "title": "Carry over stock, live schemes and invoice sequences",
+          "sprint": 4,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         },
         {
-          "key": "NSM-89",
-          "title": "Start parallel run; switch field app; cut-over sign-off",
-          "status": "todo",
+          "key": "NSM-142",
+          "title": "Parallel run, field app switch and cut-over sign-off",
+          "sprint": 4,
           "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         }
       ]
     },
     {
-      "name": "Testing and demos",
-      "note": "Configure, validate and show each sprint",
+      "name": "Demos to Niine",
+      "note": "One at the end of each sprint",
+      "sprint": 0,
       "tasks": [
         {
-          "key": "NSM-94",
-          "title": "Configure and validate sprint 1",
-          "status": "todo",
+          "key": "NSM-159",
+          "title": "Demo 1 to Niine: master data, login and a rep's day",
+          "sprint": 1,
           "owner": "TBD",
-          "sprint": 1
+          "status": "todo"
         },
         {
-          "key": "NSM-90",
-          "title": "Demo 1 to Niine",
-          "status": "todo",
+          "key": "NSM-160",
+          "title": "Demo 2 to Niine: orders, billing and stock",
+          "sprint": 2,
           "owner": "TBD",
-          "sprint": 1
+          "status": "todo"
         },
         {
-          "key": "NSM-95",
-          "title": "Configure and validate sprint 2",
-          "status": "todo",
+          "key": "NSM-161",
+          "title": "Demo 3 to Niine: schemes, supervisors and KPIs",
+          "sprint": 3,
           "owner": "TBD",
-          "sprint": 2
+          "status": "todo"
         },
         {
-          "key": "NSM-91",
-          "title": "Demo 2 to Niine",
-          "status": "todo",
+          "key": "NSM-162",
+          "title": "Demo 4 to Niine: reports, integrations and cut-over",
+          "sprint": 4,
           "owner": "TBD",
-          "sprint": 2
-        },
-        {
-          "key": "NSM-96",
-          "title": "Configure and validate sprint 3",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 3
-        },
-        {
-          "key": "NSM-92",
-          "title": "Demo 3 to Niine",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 3
-        },
-        {
-          "key": "NSM-97",
-          "title": "Configure and validate sprint 4",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 4
-        },
-        {
-          "key": "NSM-93",
-          "title": "Demo 4 to Niine",
-          "status": "todo",
-          "owner": "TBD",
-          "sprint": 4
+          "status": "todo"
         }
       ]
     }
@@ -422,7 +515,7 @@
   "sprints": [
     {
       "id": 1,
-      "name": "Login, masters and prices into SalesHub",
+      "name": "Master data, login and a rep's day",
       "start": "2027-01-04",
       "end": "2027-01-06",
       "proves": [
@@ -433,30 +526,31 @@
     },
     {
       "id": 2,
-      "name": "Orders and invoices on SalesHub",
+      "name": "Orders, billing and stock",
       "start": "2027-01-07",
       "end": "2027-01-11",
       "proves": [
         "Retailer, SubD and distributor prices match",
         "Orders split by supplier as before",
-        "Invoice tax, numbers and voids are right"
+        "Invoice tax, numbers and voids are right",
+        "GRN, stock and loadout update end to end"
       ]
     },
     {
       "id": 3,
-      "name": "Schemes, claims and approvals",
+      "name": "Schemes, supervisors and KPIs",
       "start": "2027-01-12",
       "end": "2027-01-15",
       "proves": [
         "A month of real orders replays to the paisa",
         "QPS, coupons and claims match",
         "PJP approvals and auto-reject after 3 days work",
-        "All five KPI tiles match"
+        "Targets load; all five KPI tiles match"
       ]
     },
     {
       "id": 4,
-      "name": "Reports, ERP and data history",
+      "name": "Reports, integrations and cut-over",
       "start": "2027-01-18",
       "end": "2027-01-22",
       "proves": [

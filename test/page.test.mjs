@@ -29,17 +29,19 @@ test("the plan is 15 working days, and the sprints fill it with no gap or overla
 test("task keys are unique, and every task is in a sprint", () => {
   const d = load();
   const tasks = d.areas.flatMap((a) => a.tasks);
-  assert.equal(tasks.length, 44);
-  assert.equal(new Set(tasks.map((t) => t.key)).size, 44);
+  assert.equal(tasks.length, 51);
+  assert.equal(new Set(tasks.map((t) => t.key)).size, 51);
   for (const t of tasks) assert.ok(d.sprints.some((s) => s.id === t.sprint), t.key);
+  for (const a of d.areas.filter((a) => a.sprint)) assert.ok(a.tasks.length && a.tasks.every((t) => t.sprint === a.sprint), a.name);
+  assert.equal(d.areas.find((a) => a.name === "Master data (MDM)").sprint, 1);
 });
 test("changing a status changes the page, and text is escaped", () => {
   const d = load();
   d.areas[0].tasks.forEach((t) => (t.status = "done"));
   d.areas[0].tasks[0].title = "<script>x</script>";
   const html = render(d, css);
-  assert.match(html, /3 of 3 done/);
+  assert.match(html, /4 of 4 done/);
   assert.match(html, /<strong>100%<\/strong>/);
-  assert.equal(html.match(/<i class="c-/g).length, 44);
+  assert.equal(html.match(/<i class="c-/g).length, 51);
   assert.ok(!html.includes("<script>x"));
 });

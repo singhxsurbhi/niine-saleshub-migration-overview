@@ -18,15 +18,17 @@ export function render(d, css) {
     const p = progressOf(all.filter((t) => t.sprint === s.id), d.stages);
     const len = workingDays(s.start, s.end, d.holidays).length;
     return `<article style="--days:${len}"><p class="when">${short(s.start)} – ${short(s.end)}</p><div class="ticks" aria-hidden="true">${"<i></i>".repeat(len)}</div>
-<h3>${esc(s.name)}</h3><p class="meta">Sprint ${s.id} · ${len} days · ${p.counts.done} of ${p.total} tasks done</p>
+<h3>${esc(s.name)}</h3><p class="meta">Sprint ${s.id} · ${len} days · ${p.counts.done} of ${p.total} done</p>
+<ol class="mods">${each(d.areas.filter((a) => a.sprint === s.id), (a) => `<li>${esc(a.name)}</li>`)}</ol>
 <p class="demo">Demo ${short(s.end)}</p><ul>${each(s.proves, (x) => `<li>${esc(x)}</li>`)}</ul></article>`;
   });
 
-  const areas = each(d.areas, (a) => {
+  const area = (a) => {
     const p = progressOf(a.tasks, d.stages);
     return `<details><summary><span class="name"><b>${esc(a.name)}</b><small>${esc(a.note)}</small></span>${cells(a.tasks)}<small class="count">${p.counts.done} of ${p.total} done</small><strong>${p.pct}%</strong></summary>
 <ul>${each(a.tasks, (t) => `<li><code>${esc(t.key)}</code><span>${esc(t.title)}</span><small>Sprint ${t.sprint} · Owner: ${esc(t.owner)}</small><em class="s-${t.status}">${esc(d.stages[t.status].label)}</em></li>`)}</ul></details>`;
-  });
+  };
+  const areas = each([...d.sprints, { id: 0 }], (s) => `<h3 class="group">${s.id ? `Sprint ${s.id} <span>${esc(s.name)}</span>` : "Every sprint"}</h3><div class="areas">${each(d.areas.filter((a) => a.sprint === s.id), area)}</div>`);
 
   return `<!DOCTYPE html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
@@ -56,10 +58,10 @@ export function render(d, css) {
 <section id="plan"><h2>${planDays.length} working days, four demos</h2><p class="sub">Each sprint ends by showing Niine that these things work.</p>
 <div class="sprints">${sprints}</div><p class="after"><b>${esc(d.after.name)}</b> ${esc(d.after.note)}</p></section>
 
-<section id="progress"><div class="head"><h2>Progress by area</h2><button id="all" type="button">Open all</button></div>
+<section id="progress"><div class="head"><h2>Progress by module</h2><button id="all" type="button">Open all</button></div>
 <p class="sub">One block is one task, and every task counts the same.</p>
 <p class="key">${each(Object.entries(d.stages), ([k, s]) => `<span><i class="c-${k}"></i>${esc(s.label)} ${s.pct}%</span>`).replaceAll('<i class="c-', '<i class="k c-')}</p>
-<div class="areas">${areas}</div></section>
+${areas}</section>
 
 <section id="confirm"><h2>Still to confirm</h2><dl class="open">${each(d.open, (o) => `<div><dt>${esc(o.title)}</dt><dd>${esc(o.text)}</dd></div>`)}</dl></section>
 </main>
